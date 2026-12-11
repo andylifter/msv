@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="monitoring-container">
+    <h1 class="ssh-title">Проверка LA и дискового пространства</h1>
+    <br><br><br>
+    <div class="ssh-results">
+        {% if results.disks or results.la or results.errors %}
+            <ul class="list-group">
+                
+                <!-- ================= ДИСКИ (в одну строку) ================= -->
+                {% if results.disks %}
+                    {% for d in results.disks %}
+                        <li class="list-group-item list-group-item-action">
+                            ⚠️ {{ d.host_name }} * {{ d.ip }} * {{ d.usage }}%
+                            
+                            {% if d.io %}
+                                <span class="disk-io">
+                                    &nbsp;&nbsp; ↳  💾 Пишут: 
+                                    {% for i in d.io %}
+                                        {{ i.name }} ({{ i.mb }} МБ/с){% if not loop.last %}, {% endif %}
+                                    {% endfor %}
+                                </span>
+                            {% elif d.io_checked %}
+                                <span class="disk-io">
+                                    &nbsp;&nbsp; ↳  💾 Активной записи на диск нет
+                                </span>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li class="list-group-item list-group-item-action">✅ Все корневые разделы в норме</li>
+                {% endif %}
+                
+                <!-- Разделитель -->
+                <li class="no-bullet"><div class="spacer-30"></div></li>
+                                
+                <!-- ================= НАГРУЗКА (LA) ================= -->
+                {% if results.la %}
+                    {% for l in results.la %}
+                        <li class="list-group-item list-group-item-action">
+                            🆘 {{ l.ip }} {{ l.host_name }} <span class="la-text"> Нагрузка: {{ l.la }}</span> Всего ядер: {{ l.cores }}
+                            
+                            {% if l.procs %}
+                                <div class="la-procs">
+                                    └── {% for p in l.procs %}{{ p.name }} — {{ p.cpu }}% CPU{% if not loop.last %}, {% endif %}{% endfor %}
+                                </div>
+                            {% endif %}
+                            
+                            {% if l.iowait > 10 or l.dstate %}                                
+                                <div class="la-disk">
+                                    └── 💾 
+                                    {% if l.iowait > 0 %}iowait: {{ l.iowait }}%{% endif %}
+                                    {% if l.dstate %}
+                                        {% if l.iowait > 0 %}, {% endif %}
+                                        <span class="text-red">ждут диск:</span> 
+                                        {% for ds in l.dstate %}{{ ds.name }} ({{ ds.count }}){% if not loop.last %}, {% endif %}{% endfor %}
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                            <div class="spacer-2"></div>
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li class="list-group-item list-group-item-action">✅ Нагрузка на всех хостах в норме</li>
+                {% endif %}
+                
+                <!-- ================= ОШИБКИ ================= -->
+                {% if results.errors %}
+                    <li style="list-style-type: none;"><div class="spacer-30"></div></li>
+                    {% for e in results.errors %}
+                        <li class="list-group-item list-group-item-action">
+                            ❌ Ошибка подключения к <span class="error-ip">{{ e.ip }}</span>: {{ e.error }}
+                        </li>
+                    {% endfor %}
+                {% endif %}
+                
+            </ul>
+        {% else %}
+            <div class="alert alert-info">
+                <p>Идёт сбор данных с хостов. Страница обновится через 60 секунд.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="info_ssh_space">
+        <p>Ошибки подключения, LA > {{ LOAD }}, Хосты с загрузкой диска более {{ LIMIT }}%</p>                  
+        <p>Интервал проверки: каждые 2 минуты</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ request.url_for('static', path='js/ssh_space.js') }}"></script>
+{% endblock %}

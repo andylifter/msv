@@ -1,0 +1,12 @@
+venv/
+venv_ai/
+__pycache__/
+*.pyc
+.git/
+.vscode/
+.idea/
+monitoring.db
+monitoring.db-wal
+monitoring.db-shm
+
+

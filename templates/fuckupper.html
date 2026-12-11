@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<meta http-equiv="refresh" content="60">
+
+<div class="container monitoring-container white-text">
+    <br>
+    <h1 class="white-text fuckupper-title">Сообщения мониторинга</h1>
+    <br><br>
+    <p class="white-text">Количество сообщений: {{ messages|length }}</p>
+    <p><small class="text-muted-light">Страница автоматически обновится через 60 секунд.</small></p>
+    <br><br>    
+    <ul class="list-group fuckupper-list">
+        {% for msg in messages %}
+        <li class="list-group-item {% if 'не доступен' in msg %}list-group-item-danger{% endif %} white-text">
+            {{ msg | safe }}
+        </li>
+        {% else %}
+        <li class="list-group-item white-text">Нет сообщений</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

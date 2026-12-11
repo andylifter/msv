@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    environment:
+      - TZ=Europe/Moscow

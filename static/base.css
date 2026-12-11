@@ -1,0 +1,817 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+/* ************************* Шрифты *************************** */
+@font-face {
+    font-family: 'Vampire95';    
+    src: url('/static/fonts/ofont.ru_Vampire95.ttf') format('truetype');
+    font-weight: normal;    
+    font-style: normal;    
+    font-display: swap;    
+}
+
+@font-face {
+    font-family: 'Diablo';
+    src: url('/static/fonts/ofont.ru_Diablo.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Caveat_Bold';
+    src: url('/static/fonts/Caveat-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Caveat_Regular';
+    src: url('/static/fonts/Caveat-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ******************************************************************************************************** */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;    
+    scrollbar-width: none;      /* Firefox */
+    -ms-overflow-style: none;   /* IE и Edge */
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    min-height: 100vh;
+    background: url('/static/img/09.jpg') no-repeat;
+    background-size: cover;
+    background-position: top;
+    background-attachment: fixed;
+}
+
+
+h1 {
+    font-family: 'Caveat_Bold', sans-serif;
+    font-size: 3rem;    
+    -webkit-text-stroke: 0.2px rgba(255, 255, 255, 0.281);  
+    text-shadow:
+            0 0 5px #fff,            
+            0 0 10px #fff,           
+            0 0 20px rgb(243, 245, 244),            
+            0 0 40px rgb(239, 248, 245),            
+            0 0 80px rgb(255, 255, 255);   
+            
+    /* Настройки параллакса */
+        position: relative;
+        transition: transform 0.1s ease-out;
+        display: inline-block;   
+}
+
+.header {
+  background-color: rgba(48, 45, 45, 0);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.3rem 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+@keyframes shake {
+  0%, 16.67%, 100% {
+    transform: translate(0, 0);
+  }
+  2%  { transform: translate(-2px, -2px); }
+  4%  { transform: translate(2px, -3px); }
+  6%  { transform: translate(-3px, 2px); }
+  8%  { transform: translate(3px, 3px); }
+  10% { transform: translate(-2px, -2px); }
+  12% { transform: translate(3px, 0px); }
+  14% { transform: translate(-3px, 3px); }
+  16% { transform: translate(2px, -3px); }
+}
+
+.logo {
+    animation-name: shake;
+    animation-duration: 5s;
+    animation-delay: 15s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in-out;
+    font-family: 'Diablo', sans-serif;
+    font-size: 2.1rem;
+    color: #9696964f;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+}
+
+.logo-img {
+    height: 6.5rem;
+    width: auto;  
+    position: absolute; 
+    top: 90%; 
+    transform: translateY(-40%); 
+    z-index: 1; 
+    opacity: 0.7;
+}
+
+.navbar a {
+    font-size: 1.0rem;
+    color: #f6f4f4;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 1.0rem;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    z-index: 1;
+}
+
+
+.nav-pill {
+    border: 5px solid rgb(255, 255, 255);
+    padding: 5px 20px;
+    border-radius: 30px;
+    color: #fff;
+    background-color: rgba(2, 2, 2, 0);
+    font-family: 'Diablo', sans-serif;
+    display: inline-block; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-pill:hover {    
+    transform: translateY(-3px) scale(1.1); 
+    box-shadow: 0 6px 12px rgba(255, 255, 255, 0.3);
+    z-index: 10; 
+}
+
+.nav-pill:hover::before {
+    opacity: 1;
+}
+
+/*  ************************** Стили для link_checker ************************** */
+.link-checker-container {
+    margin-top: 5rem;
+    padding-left: 5rem;
+}
+
+.white-text * {
+    color: white;
+}
+
+.table th,
+.table td {
+    padding: 0.3rem 2rem !important;
+}
+
+.table-dark th {    
+    color: #ffffff !important;    
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.red-title {
+    color: #b90909;
+}
+
+.badge-ok {
+    color: chartreuse;
+}
+
+.badge-forbidden {
+    color: gold;
+}
+
+.badge-error {
+    color: orangered;
+}
+
+.text-muted-light {
+    color: #979797;
+}
+
+.table-hover tbody tr {
+    transition: transform 0.4s ease-out; 
+}
+
+.table-hover tbody tr:hover {
+    transform: scale(1.02);
+    transition: transform 0.2s ease-in; 
+}
+
+/*  ************************** Стили для fuckupper ************************** */
+.monitoring-container {
+    margin-top: 5rem;
+    margin-left: 5rem;
+    margin-right: 2rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 60%; 
+    width: 100%;  
+}
+
+.list-group {
+    font-size: large;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;    
+    padding: 1.3rem 1rem 0rem 2rem;
+    border-radius: 10px;
+}
+
+.list-group-item {
+    margin-bottom: 1.5rem;
+}
+
+.navbar a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(247, 44, 44, 0.63);
+    border-radius: 30px;
+    opacity: 0;
+    transition: opacity 0.25s;
+    z-index: -1;
+}
+
+.info {    
+    padding: 12em;
+    color: #fffefebf;
+    font-size: large;
+}
+
+.info pre {    
+    font-family: 'Caveat_Regular', sans-serif;
+    font-size: 1.7rem;
+    color: #fff;    
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 1rem 2rem 0rem 0rem;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin-bottom: 3rem; 
+}
+
+.table-responsive {
+    font-size: 1.3rem;
+    background-color: rgba(0, 0, 0, 0.203);
+    padding: 1rem;
+    border-radius: 10px;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.mt-4.p-3.bg-light.rounded p {
+    font-size: 1.2rem;
+}
+
+.fuckupper-title {
+    color: #DC143C;
+}
+
+.fuckupper-list {
+    max-width: 60%;
+}
+
+.list-group .list-group-item {
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: scale(1) translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.list-group .list-group-item:hover {
+    transform: scale(1.06) translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/*  ************************** ssh_space  ************************** */
+.ssh-results {
+    color: white;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    background-color: rgba(0, 0, 0, 0.400);
+    padding: 2rem;
+    border-radius: 10px;    
+}
+
+.ssh-results h2 {
+    color: white;    
+}
+
+.ssh-results ul {
+    list-style-type:unset;    
+    padding-top: 0rem;    
+    padding-left: 20px;
+    font-size: 1.3rem;   
+}
+
+.ssh-results li {   
+    color: white;
+    margin-bottom: 5px;        
+}
+
+.ssh-results li::marker {
+  color: rgba(0, 0, 0, 0); 
+}
+
+.ssh-results p {
+    color: white;
+}
+
+.info_ssh_space {
+    color: #ffffff70;
+    padding-top: 3rem;
+    font-size: 1.3rem;    
+}
+
+.ssh-title {
+    color: #b90909;
+}
+
+.la-text {
+    color: orangered;
+}
+
+.la-procs {
+    color: #fcfdfeb3;
+    margin-left: 2.5rem;
+}
+
+.la-disk {
+    color: #f9f9f6e5;
+    margin-left: 2.5rem;
+    font-size: 0.9em;
+    font-style: normal;
+}
+
+.spacer-2 {
+    height: 2px;
+}
+
+.spacer-30 {
+    height: 30px;
+}
+
+.text-red {
+    color: #ff474c; 
+    font-weight: bold; 
+}
+
+.disk-io {
+    color: #c6c6c6;
+    font-size: 0.9em;        
+}
+
+.error-ip {
+  color: #ffffff;
+}
+
+.no-bullet {
+    list-style-type: none;
+}
+
+/*  ************************** audio ************************** */
+.audio-wrapper {
+    display: inline-block;
+    border: 5px solid rgb(255, 255, 255);
+    padding: 8px;
+    border-radius: 34px;
+    background-color: rgb(20, 20, 20);
+    vertical-align: middle;
+    margin-left: 2.5rem;
+}
+
+#stream-select {
+    height: 1.5rem;
+    border: 1px solid rgb(139, 136, 136);
+    border-radius: 20px;
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0;
+    margin-left: 2.5rem;
+}
+
+#audio_button {
+    display: block;
+    border: none;
+    background-color: transparent;
+    color: #442e2e;
+    margin-right: 3px;
+}
+
+/* ************************** Стили для страницы /analytics *************************** */
+.db-accordion {    
+    margin-bottom: 0.4rem;
+    padding: 0.4rem;
+}
+
+.db-accordion summary {
+    font-family: 'Caveat_Regular', sans-serif;
+    font-size: 1.7rem;
+    font-weight: lighter;
+    color: #ffffff;
+    cursor: pointer;
+    outline: none;
+    list-style: none;   
+    transition: transform 0.4s ease-in, color 0.4s ease-in; 
+    transform-origin: left center; 
+}
+
+.db-accordion summary:hover {
+    transform: scale(1.1); 
+    color: #a4a2a2; 
+}
+
+.db-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.db-accordion summary::before {
+    content: '▶';
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.536);
+    margin-right: 15px;
+    transition: transform 0.3s ease;
+    display: inline-block;
+    vertical-align: middle;    
+}
+
+.db-accordion[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Стили для счетчика записей */
+.db-accordion .badge {
+    margin-left: 15px;
+    font-size: 1rem;
+    background-color: #8B0000;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 15px;
+}
+
+.db-accordion[open] .table-responsive {
+    margin-top: 1.5rem;
+}
+
+.analytics-container {
+    margin-top: 5rem;
+    padding-left: 5rem;
+    padding-right: 5rem;
+    padding-bottom: 5rem;
+}
+
+.analytics-title {
+    color: #b90909;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.analytics-subtitle {
+    color: #979797;
+    font-size: 1.2rem;
+}
+
+.analytics-section-title {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+}
+
+.chart-container {
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 1.5rem;
+    border-radius: 10px;
+    height: 400px;
+    position: relative;
+    margin-top: 1rem;
+}
+
+.forecast-container {
+    display: none; 
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.forecast-title {
+    color: #FF474C;
+    margin-bottom: 0.5rem;
+}
+
+.forecast-list {
+    max-width: 60%;
+}
+
+/* Стили для ИИ */
+.ai-block {
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;  
+    font-size: large;
+    padding: 1.5rem 0;
+    border-radius: 10px;
+}
+
+.ai-title {
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.ai-desc {
+    color: #979797;
+    margin-bottom: 1rem;
+    font-size: large;
+}
+
+.ai-btn {
+    background-color: rgba(0, 0, 0, 0.400);
+    border-color: #fdfdfd;
+    border-radius: 80px;
+    cursor: pointer;   
+    font-family: 'Caveat_Regular', sans-serif;
+    font-weight: normal;
+    font-size: 1.5rem; 
+}
+
+.ai-loading {
+    display: none; 
+    color: #ffae6b;
+    margin-left: 1rem;
+    font-weight: bold;
+}
+
+.ai-report-container {    
+    margin-top: 1.5rem;
+}
+
+.ai-report-text { 
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 1.5rem;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem; 
+    line-height: 1.6;
+    white-space: normal; 
+}
+
+/* Стили для элементов Markdown */
+.ai-report-text h1, 
+.ai-report-text h2, 
+.ai-report-text h3 {
+    color: #ffae6b; 
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ai-report-text ul, 
+.ai-report-text ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.ai-report-text li {
+    margin-bottom: 0.5rem;
+}
+
+.ai-report-text p {
+    margin-bottom: 1rem;
+}
+
+.ai-report-text strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.forecast-days {
+    color: #ffae6b;
+    font-weight: bold;
+}
+
+.table-striped tbody tr.mass-clean-row {
+    background-color: rgba(255, 200, 0, 0.18) !important;
+    border-left: 3px solid #ffc800;
+}
+
+.mass-clean-row td {
+    color: #ffe066 !important;
+    font-weight: 500;
+}
+
+.mass-clean-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #ffc800;
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+}
+
+/* ************************** smoke *************************** */
+.smoke-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 25%; 
+    z-index: -1; 
+    pointer-events: none; 
+    overflow: hidden; 
+}
+
+.smoke-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.smoke1,
+.smoke2 {
+    filter: blur(5px);
+    transform-origin: 50% 50%;
+    width: 150%; 
+    height: auto; 
+    opacity: 0.1;
+}
+
+.smoke1 {
+    animation: smoke1 3s linear infinite;
+    animation-delay: 0.5s;
+}
+
+.smoke2 {
+    animation: smoke2 3s linear infinite;
+    animation-delay: 1.5s;
+}
+
+@keyframes smoke1 {
+    0% {
+        filter: blur(0px);
+        transform: translateY(0px) scale(-1, 1);
+        opacity: 0;
+    }
+
+    20% {
+        filter: blur(2px);
+        transform: translateY(-8px) scale(-1, 1.04);
+        opacity: 0.3;
+    }
+
+    40% {
+        filter: blur(4px);
+        transform: translateY(-16px) scale(-1, 1.08);
+        opacity: 0.7;
+    }
+
+    60% {
+        filter: blur(5px);
+        transform: translateY(-24px) scale(-1, 1.12);
+        opacity: 1;
+    }
+
+    80% {
+        filter: blur(6px);
+        transform: translateY(-32px) scale(-1, 1.16);
+        opacity: 0.4;
+    }
+
+    100% {
+        filter: blur(7px);
+        transform: translateY(-40px) scale(-1, 1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes smoke2 {
+    0% {
+        filter: blur(0px);
+        transform: translateY(0px) scale(1);
+        opacity: 0;
+    }
+
+    20% {
+        filter: blur(2px);
+        transform: translateY(-8px) scale(1.04);
+        opacity: 0.3;
+    }
+
+    40% {
+        filter: blur(4px);
+        transform: translateY(-16px) scale(1.08);
+        opacity: 0.7;
+    }
+
+    60% {
+        filter: blur(5px);
+        transform: translateY(-24px) scale(1.12);
+        opacity: 1;
+    }
+
+    80% {
+        filter: blur(6px);
+        transform: translateY(-32px) scale(1.16);
+        opacity: 0.4;
+    }
+
+    100% {
+        filter: blur(7px);
+        transform: translateY(-40px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ************************** Стили для login.html ************************** */
+.login-body {
+    display: flex !important; 
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    margin: 0;
+}
+
+.login-container {
+    background: rgba(79, 79, 79, 0.352);
+    padding: 2rem;
+    padding-top: 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    color: white;
+    min-width: 450px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+}
+
+.login-title {
+    font-family: 'Diablo', sans-serif;
+    color: #8b0303; 
+    margin-bottom: 2rem;
+    font-size: 2rem;    
+}
+
+.login-error {
+    font-family: 'Caveat_Regular', sans-serif;
+    color: #ffffff;
+    margin-bottom: 1rem;    
+    font-size: 1.8rem;
+}
+
+.login-input {    
+    font-size: large;
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border-radius: 7px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-bottom: 1.5rem;
+    box-sizing: border-box; 
+}
+
+.login-btn {
+    width: 100%;
+    cursor: pointer;
+    font-family: 'Caveat_Regular', sans-serif;
+    font-size: 2.0rem;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.235);
+    border: 5px solid rgb(255, 255, 255); 
+    border-radius: 30px;
+    padding: 5px 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 12px rgba(255, 255, 255, 0.3);
+}
+
+
+

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+    <link type="text/css" href="{{ request.url_for('static', path='base.css') }}" rel="stylesheet" />
+</head>
+<body class="login-body">
+    
+    <!-- Блок анимации дыма -->
+    <div class="smoke-container">
+        <div class="smoke-wrap">
+            <img class="smoke1" src="/static/img/smoke3.png" alt="smoke effect 1">
+        </div>
+        <div class="smoke-wrap">
+            <img class="smoke2" src="/static/img/smoke3.png" alt="smoke effect 2">
+        </div>
+    </div>
+
+    <div class="login-container">
+        <!-- Добавили картинку с классом logo-img внутрь заголовка -->
+        <h1 class="login-title">
+            <img src="{{ request.url_for('static', path='img/fav12.png') }}" alt="Logo" class="logo-img">
+            Python Lab
+        </h1>
+        
+        {% if error %}
+        <p class="login-error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" action="/login" autocomplete="off">
+            <input type="text" name="username" placeholder="Логин" required autocomplete="off" class="login-input">
+            
+            <input type="password" name="password" placeholder="Пароль" required autocomplete="new-password" class="login-input">
+            
+            <button type="submit" class="login-btn">Войти</button>
+        </form>
+    </div>
+
+</body>
+</html>

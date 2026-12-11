@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container mt-4 white-text analytics-container">
+    <h1 class="analytics-title">Дашборд мониторинга</h1>
+    <p class="analytics-subtitle">Сырые данные из БД и визуальная аналитика</p>
+    <br>
+
+    <!-- ЧАСТЬ 1: ТАБЛИЦЫ БАЗЫ ДАННЫХ -->
+    <h2 class="analytics-section-title">📊 Просмотр базы данных</h2>
+
+    <!-- ИНЦИДЕНТЫ -->
+    <details class="db-accordion">
+        <summary>Инциденты (События) <span class="badge">{{ total_incidents }}</span></summary>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Цель</th>
+                        <th>Тип</th>
+                        <th>Детали</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in incidents %}
+                    <tr>
+                        <td>{{ i.id }}</td>
+                        <td>{{ i.target }}</td>
+                        <td>{{ i.type }}</td>
+                        <td>{{ i.details or '—' }}</td>
+                        <td>{{ i.timestamp }}</td>
+                    </tr>
+                    {% else %}<tr>
+                        <td colspan="5">Пока нет данных</td>
+                    </tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <!-- ТРЕНДЫ ДИСКОВ -->
+    <details class="db-accordion">
+        <summary>Тренды дисков <span class="badge">{{ total_disk_trends }}</span></summary>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>IP</th>
+                        <th>Hostname</th>
+                        <th>Заполнение</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in disk_trends %}
+                    <tr>
+                        <td>{{ d.id }}</td>
+                        <td>{{ d.ip }}</td>
+                        <td>{{ d.hostname }}</td>
+                        <td>{{ d.usage_percent }}%</td>
+                        <td>{{ d.timestamp }}</td>
+                    </tr>
+                    {% else %}<tr>
+                        <td colspan="5">Пока нет данных</td>
+                    </tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <!-- ТРЕНДЫ ПАМЯТИ -->
+    <details class="db-accordion">
+        <summary>Тренды памяти (RAM) <span class="badge">{{ total_ram_trends }}</span></summary>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>IP</th>
+                        <th>Hostname</th>
+                        <th>Заполнение RAM</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in ram_trends %}
+                    <tr>
+                        <td>{{ r.id }}</td>
+                        <td>{{ r.ip }}</td>
+                        <td>{{ r.hostname }}</td>
+                        <td>{{ r.usage_percent }}%</td>
+                        <td>{{ r.timestamp }}</td>
+                    </tr>
+                    {% else %}<tr>
+                        <td colspan="5">Пока нет данных</td>
+                    </tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <!-- СКОРОСТЬ ОТВЕТА САЙТОВ -->
+    <details class="db-accordion">
+        <summary>Скорость ответа сайтов <span class="badge">{{ total_url_performance }}</span></summary>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>URL</th>
+                        <th>Время ответа</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in url_performance %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.url }}</td>
+                        <td>{{ u.response_time_ms }} мс</td>
+                        <td>{{ u.timestamp }}</td>
+                    </tr>
+                    {% else %}<tr>
+                        <td colspan="4">Пока нет данных</td>
+                    </tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <!-- ОЧИСТКА ЛОГОВ -->
+    <details class="db-accordion">
+        <summary>История автонастройки <span class="badge">{{ total_cleanup_logs }}</span></summary>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>IP</th>
+                        <th>Hostname</th>
+                        <th>Диск до очистки</th>
+                        <th>Успех</th>
+                        <th>Ошибок</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in cleanup_logs %}
+                    <tr {% if c.ip == 'MASS_CLEAN' %}class="mass-clean-row" {% endif %}>
+                        <td>{{ c.id }}</td>
+                        <td>
+                            {% if c.ip == 'MASS_CLEAN' %}
+                            <span class="mass-clean-badge">⚡ MASS</span>
+                            {% else %}
+                            {{ c.ip }}
+                            {% endif %}
+                        </td>
+                        <td>{{ c.hostname }}</td>
+                        <td>
+                            {% if c.ip == 'MASS_CLEAN' %}
+                            {{ c.disk_before }} хостов
+                            {% else %}
+                            {{ c.disk_before }}%
+                            {% endif %}
+                        </td>
+                        <td>{% if c.success %}✅ Да{% else %}❌ Нет{% endif %}</td>
+                        <td>{{ c.errors_count }}</td>
+                        <td>{{ c.timestamp }}</td>
+                    </tr>
+                    {% else %}<tr>
+                        <td colspan="7">Пока нет данных</td>
+                    </tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <!-- ПЕРЕЗАПУСКИ СЛУЖБ БЕЗОПАСНОСТИ -->
+    <details class="db-accordion">
+        <summary>🛡️ Перезапуски служб безопасности <span class="badge">{{ total_security_restarts }}</span></summary>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>IP</th>
+                        <th>Hostname</th>
+                        <th>Служба</th>
+                        <th>FD до рестарта</th>
+                        <th>Успех</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in security_restarts %}
+                    <tr>
+                        <td>{{ s.id }}</td>
+                        <td>{{ s.ip }}</td>
+                        <td>{{ s.hostname }}</td>
+                        <td>{{ s.service }}</td>
+                        <td>{{ s.fd_before }}</td>
+                        <td>{% if s.success %}✅ Да{% else %}❌ Нет{% endif %}</td>
+                        <td>{{ s.timestamp }}</td>
+                    </tr>
+                    {% else %}<tr>
+                        <td colspan="7">Пока нет данных</td>
+                    </tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+
+    <!-- ЧАСТЬ 2: ГРАФИКИ И АНАЛИТИКА -->
+    <h2 class="analytics-section-title">📈 Визуальная аналитика</h2>
+
+    <!-- 1. ГРАФИК СКОРОСТИ САЙТОВ -->
+    <details class="db-accordion">
+        <summary>⏱️ Скорость ответа сайтов (Среднее за день)</summary>
+        <div class="chart-container">
+            <canvas id="urlChart"></canvas>
+        </div>
+    </details>
+
+    <!-- 2. ГРАФИК ДИСКОВ -->
+    <details class="db-accordion">
+        <summary>💾 Тренды дискового пространства и прогноз</summary>
+        <div id="forecast-container" class="forecast-container">
+            <h4 class="forecast-title">⚠️ Прогноз заполнения дисков</h4>
+            <ul class="list-group forecast-list" id="forecast-list"></ul>
+        </div>
+        <div class="chart-container">
+            <canvas id="diskChart"></canvas>
+        </div>
+    </details>
+
+    <!-- 3. ГРАФИК ПАМЯТИ (RAM) -->
+    <details class="db-accordion">
+        <summary>🧠 Потребление RAM (Максимум за день)</summary>
+        <div class="chart-container">
+            <canvas id="ramChart"></canvas>
+        </div>
+    </details>
+
+    <!-- БЛОК ИИ-АНАЛИЗА -->
+    <div class="ai-block">
+        <h2 class="ai-title">🤖 AI анализ инфраструктуры</h2>
+        <p class="ai-desc">Нажмите, чтобы получить отчет о текущем состоянии систем.</p>
+        <button id="generateAiBtn" class="nav-pill ai-btn">
+            AI-АНАЛИТИКА
+        </button>
+        <span id="ai-loading" class="ai-loading">
+            ⏳ ИИ анализирует данные (это может занять до 10 минут)...
+        </span>
+
+        <details id="ai-report-accordion" class="db-accordion" style="display: none; margin-top: 2rem;">
+            <summary>📄 Отчет ИИ-Агента</summary>
+            <div class="ai-report-container">
+                <pre id="ai-report-text" class="ai-report-text"></pre>
+            </div>
+        </details>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Подключаем парсер Markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<!-- Подключаем скрипт -->
+<script src="{{ request.url_for('static', path='js/analytics.js') }}"></script>
+{% endblock %}

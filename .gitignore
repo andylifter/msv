@@ -1,0 +1,16 @@
+# Виртуальные окружения 
+venv/
+venv_ai/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# База данных мониторинга 
+monitoring.db
+monitoring.db-wal
+monitoring.db-shm
+
+# Настройки редактора
+.vscode/
+.idea/

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="info">
+    <pre>
+        МСВ — программный автоматизированный AIOps мониторинг группы Linux-хостов, доступных по SSH. 
+        Не привязан к конкретной среде виртуализации (Astra Linux / SharxDC, OpenNebula, Proxmox, KVM, 
+        VMware и др.).
+
+        • Сбор и хранение исторических метрик (БД SQLite) в реальном времени. 
+        • Мониторинг доступности веб-сервисов (УРМ и связанные разделы: 
+            личные кабинеты, админ-панели) с замером времени ответа.
+        • Глубокий мониторинг хостов: диски, RAM, LA, iowait, открытые файловые дескрипторы 
+            служб безопасности. Определение Топ-процессов, вызывающих скачки нагрузки.
+        • Интерактивная аналитика (Chart.js): графики трендов и математический прогноз заполнения 
+            дискового пространства (Pandas).
+        • Локальный ИИ-агент (Ollama + Qwen): автономный анализ данных и генерация отчётов.
+        • Активное автообслуживание хостов по SSH с sudo: удаление и обрезка логов 
+            (find -delete, rm -rf, truncate -s 0), принудительная ротация (logrotate -f), 
+            массовое обслуживание всего парка при накоплении > 15 хостов с диском > 85%, 
+            перезапуск служб безопасности (EPP, KESL, KLNA). Необратимые операции — см. README, 
+            раздел «Автоматические действия на хостах».
+        • Единая лента алертов, встроенный чат и удобный веб-интерфейс.
+        • Предназначена для работы в локальной сети в защищённом контуре.
+    </pre>
+
+    <div class="audio-wrapper">
+        <audio controls id="audio_button">
+            <source src="https://radiorecord.hostingradio.ru/chil96.aacp">
+        </audio>
+    </div>
+    <select id="stream-select">
+    <!-- ══════════ TECHNO ══════════ -->
+    <optgroup label="🎛 Techno">
+        <option value="http://79.111.14.76:8000/darktechno">Radio Caprice — Dark Techno</option>
+        <option value="https://radiorecord.hostingradio.ru/hypno96.aacp">hypno (Hypnotic Techno)</option>
+        <option value="https://uzic.ice.infomaniak.ch/uzic-128.aac">UZIC.CH — Techno / Minimal</option>
+    </optgroup>
+
+    <!-- ══════════ MINIMAL / TECH HOUSE ══════════ -->
+    <optgroup label="🔊 Minimal / Tech House">
+        <option value="http://79.111.119.111:8000/">Radio Caprice — Minimal Tech House</option>
+        <option value="http://95.216.245.239:8000/stream/1/">ToXoRs minimalRADIO (320k)</option>
+        <option value="http://148.251.43.231:8750/stream">Minimal Mix Radio (Deep Tech Minimal)</option>
+        <option value="https://stream.laut.fm/mnmlme-offical">laut.fm — Mnmlme (Minimal/Dark Techno)</option>
+        <option value="https://stream.laut.fm/decoderfm">laut.fm — Decoder FM (Minimal Techno)</option>
+        <option value="https://stream.laut.fm/darksynthradio">laut.fm — Darksynth Radio (Dark Minimal/Wave)</option>
+        <option value="https://radiorecord.hostingradio.ru/techouse96.aacp">Tech House</option>
+        <option value="https://radiorecord.hostingradio.ru/mini96.aacp">Mini</option>
+    </optgroup>
+
+    <!-- ══════════ TRIP-HOP / DOWNTEMPO ══════════ -->
+    <optgroup label="🎧 Trip-Hop / Downtempo">
+        <option value="https://ice5.somafm.com/thetrip-128-aac">SomaFM — The Trip (Trip-Hop / Downtempo)</option>
+        <option value="https://thebristolsoundwebradio.stream.laut.fm/thebristolsoundwebradio">TripHop Bristol Webradio (UK)</option>
+        <option value="https://live.triphop.radio/">TripHop.Radio (UK)</option>
+        <option value="http://79.111.14.76:9013">Radio Caprice — TripHop</option>
+        <option value="https://massive-attack-radio.stream.laut.fm/massive-attack-radio">Massive Attack Radio (Trip-Hop)</option>
+        <option value="https://amoris.sknt.ru:443/triphop">Anima Amoris — Trip Hop Lounge (RU)</option>
+        <option value="https://listen.downtempo.radio/">Downtempo.Radio</option>
+        <option value="https://radio.plusfm.net/listen/chill/plusfm-chill.mp3">plusfm Chill (FR, Trip-Hop / Downtempo)</option>
+        <option value="https://stream.brokenbeats.net">Brokenbeats (UA, Atmospheric Downtempo)</option>
+        <option value="https://channels.fluxfm.de/electronic-chillout/stream.mp3">FluxFM Electronic Chillout (DE)</option>
+        <option value="https://ice5.somafm.com/groovesalad-128-aac">Groove Salad (AAC)</option>
+    </optgroup>
+
+    <!-- ══════════ CHILL / AMBIENT / LOFI ══════════ -->
+    <optgroup label="🌙 Chill / Ambient / LoFi">
+        <option value="https://radiorecord.hostingradio.ru/chil96.aacp">Chill</option>
+        <option value="https://radiorecord.hostingradio.ru/chillhouse96.aacp">Chill House</option>
+        <option value="https://radiorecord.hostingradio.ru/lofi96.aacp">LoFi</option>
+        <option value="https://radiorecord.hostingradio.ru/ibiza96.aacp">ibiza</option>
+        <option value="https://ice5.somafm.com/dronezone-128-aac">Drone Zone (AAC)</option>
+        <option value="https://ice5.somafm.com/spacestation-128-aac">Space Station Soma (AAC)</option>
+        <option value="https://ice5.somafm.com/deepspaceone-128-aac">Deep Space One (AAC)</option>
+        <option value="https://ice5.somafm.com/lush-128-aac">Lush (AAC)</option>
+    </optgroup>
+
+    <!-- ══════════ IDM / EXPERIMENTAL / VAPORWAVE ══════════ -->
+    <optgroup label="🎛 IDM / Experimental / Vaporwave">
+        <option value="https://ice5.somafm.com/cliqhop-128-aac">Cliqhop (AAC)</option>
+        <option value="https://ice5.somafm.com/vaporwaves-128-aac">Vaporwaves (AAC)</option>
+        <option value="https://ice5.somafm.com/fluid-128-aac">Fluid (AAC)</option>
+        <option value="https://ice5.somafm.com/suburbsofgoa-128-aac">Suburbs of Goa (AAC)</option>
+        <option value="https://ice5.somafm.com/sonicuniverse-128-aac">Sonic Universe (AAC)</option>
+        <option value="https://ice5.somafm.com/secretagent-128-aac">Secret Agent (AAC)</option>
+        <option value="https://ice5.somafm.com/defcon-128-aac">DEF CON Radio</option>
+    </optgroup>
+
+    <!-- ══════════ BASS / DnB / JUNGLE ══════════ -->
+    <optgroup label="🥁 Bass / DnB / Jungle">
+        <option value="https://radiorecord.hostingradio.ru/liquidfunk96.aacp">Liquid Funk</option>
+        <option value="https://radiorecord.hostingradio.ru/jungle96.aacp">jungle</option>
+        <option value="https://radiorecord.hostingradio.ru/dub96.aacp">dubstep</option>
+        <option value="https://stream.drugradio.ru/listen/dzradio/stream128">Dzhon Radio (RU, Trip-Hop / Jungle)</option>
+    </optgroup>
+
+    <!-- ══════════ POP / INDIE / РАЗНОЕ ══════════ -->
+    <optgroup label="🎸 Pop / Indie / Разное">
+        <option value="https://radiorecord.hostingradio.ru/bighits96.aacp">Big Hits</option>
+        <option value="https://radiorecord.hostingradio.ru/party96.aacp">party24/7</option>
+        <option value="https://ice5.somafm.com/indiepop-128-aac">Indie Pop Rocks! (AAC)</option>
+        <option value="https://ice5.somafm.com/folkfwd-128-aac">Folk Forward (AAC)</option>
+        <option value="https://ice5.somafm.com/specials-128-aac">Specials (AAC)</option>
+    </optgroup>
+
+</select>
+
+</div>
+{% endblock %}

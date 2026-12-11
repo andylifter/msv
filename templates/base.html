@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Lab</title>
+    <link type="text/css" href="{{ request.url_for('static', path='base.css') }}" rel="stylesheet" />
+    <link rel="shortcut icon" href="{{ request.url_for('static', path='img/fav13.png') }}">
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="{{ request.url_for('static', path='img/fav12.png') }}" alt="Logo" class="logo-img">
+            Python Lab
+        </a>
+        <nav class="navbar">
+            <a href="link_checker" class="nav-pill">link_checker</a>
+            <a href="fuckupper" class="nav-pill">fuckupper</a>   
+            <a href="ssh_space" class="nav-pill">ssh & space</a>            
+            <a href="analytics" class="nav-pill">analytics</a>            
+            <a href="/" class="nav-pill">home</a> 
+        </nav>
+    </header>
+
+    <div class="smoke-container">
+        <div class="smoke-wrap">
+            <img class="smoke1" src="/static/img/smoke3.png" alt="smoke effect 1">
+        </div>
+        <div class="smoke-wrap">
+            <img class="smoke2" src="/static/img/smoke3.png" alt="smoke effect 2">
+        </div>
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+    <script src="{{ request.url_for('static', path='js/base.js') }}" defer></script>    
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+
